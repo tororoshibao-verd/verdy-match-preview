@@ -20,17 +20,19 @@ VerdyApps｜東京ヴェルディ 次戦プレビュー
 
 | 順番 | コード | このアプリで起きること |
 | --- | --- | --- |
-| ① 取得 | `fetch(apiUrl, …)` | 記事APIへGETリクエストを送る。`?type=preview` が取得したい記事の種類を指定する。 |
-| ② 変換 | `await response.json()` | サーバーから届いたJSONを、JavaScriptで項目ごとに読めるオブジェクトにする。 |
-| ③ 表示 | `displayPreview(data)` | `data.lead` を導入文に、`data.match.homeTeamName` と `data.match.awayTeamName` を対戦カードに使う。`data.sections` は見出しと段落を順に取り出し、それぞれを `textContent` でHTMLに書き込む。 |
+| ① 取得 | `$.ajax({ type: "GET", … })` | 記事APIへGETリクエストを送る。`?type=preview` が取得したい記事の種類を指定する。 |
+| ② 変換 | `dataType: "json"` と `.done((data) => …)` | jQueryがレスポンスのJSONを変換する。通信が成功すると、オブジェクトとして `data` に渡される。 |
+| ③ 表示 | `displayPreview(data)` | `data.lead` と対戦カードを `.text()` で書き込む。`data.sections` から見出しと段落を順に取り出し、`.append()` で本文に追加する。 |
 
 通信を見たいときは、Chromeの開発者ツールで **Network → Fetch/XHR** を開いてから「最新プレビューを取得」を押す。`exec?type=preview` はリクエストの入口。転送先の応答でプレビューのJSONを確認できる。
 
 手を動かす練習として、取得したJSONの `match.venue` を探してみよう。キックオフの横に会場名を加えるとしたら、`displayPreview` のどこを変えればよいだろう？
 
-## ③ 起動・公開
+## ③ アプリのデプロイURL
 
-ローカルで起動できる。インストール作業やビルドは不要。
+[VerdyApps 次戦プレビュー](https://tororoshibao-verd.github.io/verdy-match-preview/)
+
+ローカルでも起動できる。インストール作業やビルドは不要。HTMLで読み込むjQuery 3.7.1にはインターネット接続が必要。
 
 ## ④ ログイン
 
